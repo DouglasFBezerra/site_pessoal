@@ -3,7 +3,7 @@ export const SITE_NAME = 'Douglas Soluções Digitais';
 export const SITE_URL = 'https://douglassolucoes.com.br';
 export const SITE_SLOGAN = 'Ideias em tecnologia, resultados no seu negócio.';
 export const SITE_DESCRIPTION =
-  'A Douglas Soluções Digitais desenvolve sites profissionais, sistemas CRM personalizados e automações com n8n para empresas que desejam fortalecer sua presença on-line, organizar seus processos e melhorar o relacionamento com seus clientes.';
+  'A Douglas Soluções Digitais desenvolve sites profissionais, sistemas CRM personalizados, atendentes de WhatsApp 24h com IA e automações com n8n para empresas que desejam fortalecer sua presença on-line, organizar seus processos e melhorar o relacionamento com seus clientes.';
 
 // WhatsApp
 export const WHATSAPP_NUMBER = '5511978866744';

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MessageCircle, Mail, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
 import { Section, Card } from '../components/ui/index';
-import { useWhatsApp } from '../hooks/useWhatsApp';
+import { trackWhatsAppClick, useWhatsApp } from '../hooks/useWhatsApp';
 import { CONTACT_EMAIL, REGION } from '../utils/constants';
 
 export default function Contato() {
@@ -14,9 +14,10 @@ export default function Contato() {
     servico: 'criacao-de-sites',
     mensagem: '',
     preferencia: 'whatsapp',
+    retorno: '',
   });
 
-  const [enviado, setEnviado] = useState(false);
+  const [linkPreparado, setLinkPreparado] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,23 +31,27 @@ export default function Contato() {
       'outro': 'Outro projeto/parceria',
     };
 
+    const canal = { whatsapp: 'WhatsApp', email: 'E-mail', ligacao: 'Ligação telefônica' }[form.preferencia];
+    const contato = form.preferencia === 'whatsapp' ? '' : `\n*Contato para retorno:* ${form.retorno.trim()}`;
+
     const texto = `*Novo Contato via Site*
 *Nome:* ${form.nome}
 ${form.empresa ? `*Empresa:* ${form.empresa}\n` : ''}*Serviço:* ${servicoFormatado[form.servico] || form.servico}
-*Preferência de retorno:* ${form.preferencia}
+*Preferência de retorno:* ${canal}${contato}
 *Mensagem:* ${form.mensagem}`;
 
     // Abre o WhatsApp com a mensagem pronta
     const link = buildLink(texto);
+    setLinkPreparado(link);
+    trackWhatsAppClick('formulario');
     window.open(link, '_blank', 'noopener,noreferrer');
-    setEnviado(true);
   };
 
   return (
     <>
       <SEO
         title="Contato e Orçamentos — Fale com Douglas Soluções Digitais"
-        description="Solicite um orçamento para seu site, CRM ou projeto de automação. Atendimento ágil pelo WhatsApp ou formulário de contato."
+        description="Solicite um orçamento para seu site, CRM, atendente de WhatsApp 24h ou projeto de automação."
         canonical="/contato"
       />
 
@@ -117,17 +122,29 @@ ${form.empresa ? `*Empresa:* ${form.empresa}\n` : ''}*Serviço:* ${servicoFormat
             <Card className="p-8">
               <h2 className="text-xl font-bold text-white mb-2">Envie uma mensagem</h2>
               <p className="text-xs text-slate-400 mb-6">
-                Ao clicar em enviar, você será direcionado ao WhatsApp com a mensagem estruturada pronta para envio.
+                O formulário prepara a sua mensagem. Confirme o envio no WhatsApp.
               </p>
 
-              {enviado && (
-                <div className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center gap-3 text-green-400 text-sm">
+              {linkPreparado && (
+                <div role="status" className="mb-6 p-4 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center gap-3 text-green-400 text-sm">
                   <CheckCircle2 size={18} />
-                  <span>Mensagem estruturada com sucesso! Se a janela do WhatsApp não abriu automaticamente, clique no botão flutuante.</span>
+                  <span>
+                    Se a janela do WhatsApp não abrir,{' '}
+                    <a
+                      href={linkPreparado}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline"
+                      onClick={() => trackWhatsAppClick('formulario-alternativo')}
+                    >
+                      abra a mensagem preparada aqui
+                    </a>
+                    .
+                  </span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} onChange={() => setLinkPreparado('')} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5" htmlFor="nome">
@@ -180,12 +197,12 @@ ${form.empresa ? `*Empresa:* ${form.empresa}\n` : ''}*Serviço:* ${servicoFormat
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5" htmlFor="preferencia">
-                      Preferencia de Contato
+                      Preferência de retorno
                     </label>
                     <select
                       id="preferencia"
                       value={form.preferencia}
-                      onChange={(e) => setForm({ ...form, preferencia: e.target.value })}
+                      onChange={(e) => setForm({ ...form, preferencia: e.target.value, retorno: '' })}
                       className="form-input text-sm"
                     >
                       <option value="whatsapp">WhatsApp (Mais rápido)</option>
@@ -194,6 +211,25 @@ ${form.empresa ? `*Empresa:* ${form.empresa}\n` : ''}*Serviço:* ${servicoFormat
                     </select>
                   </div>
                 </div>
+
+                {form.preferencia !== 'whatsapp' && (
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5" htmlFor="retorno">
+                      {form.preferencia === 'email' ? 'Seu e-mail para retorno *' : 'Seu telefone com DDD *'}
+                    </label>
+                    <input
+                      key={form.preferencia}
+                      id="retorno"
+                      type={form.preferencia === 'email' ? 'email' : 'tel'}
+                      autoComplete={form.preferencia === 'email' ? 'email' : 'tel'}
+                      pattern={form.preferencia === 'ligacao' ? String.raw`[+]?(?:[ \(\).\-]*[0-9]){10,15}\)?` : undefined}
+                      required
+                      value={form.retorno}
+                      onChange={(e) => setForm({ ...form, retorno: e.target.value })}
+                      className="form-input text-sm"
+                    />
+                  </div>
+                )}
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1.5" htmlFor="mensagem">
@@ -212,7 +248,7 @@ ${form.empresa ? `*Empresa:* ${form.empresa}\n` : ''}*Serviço:* ${servicoFormat
 
                 <button type="submit" className="btn-primary w-full justify-center">
                   <Send size={16} />
-                  Enviar mensagem pelo WhatsApp
+                  Abrir mensagem no WhatsApp
                 </button>
 
                 <p className="text-[11px] text-slate-500 text-center">

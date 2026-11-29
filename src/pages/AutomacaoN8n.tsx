@@ -90,11 +90,11 @@ export default function AutomacaoN8n() {
         </div>
       </Section>
 
-      {/* Exemplo real */}
+      {/* Demonstração do protótipo */}
       <Section>
         <SectionHeader
-          title="Exemplo real: atendimento de uma clínica"
-          description="Fluxo que separa pacientes de novos contatos, confirma consultas e deixa um agente de IA atender os leads."
+          title="Demonstração: protótipo para clínicas"
+          description="O protótipo demonstra como separar pacientes de novos contatos, confirmar consultas e usar IA para atender novos interessados."
         />
         <figure className="max-w-4xl mx-auto">
           <div className="rounded-xl overflow-hidden border border-white/15">

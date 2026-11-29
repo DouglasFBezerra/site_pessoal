@@ -38,14 +38,14 @@ Site_pessoal/
 │   │   ├── blog-posts.ts       # 6 artigos completos com metadados e tags
 │   │   ├── faqs.ts             # Perguntas frequentes estruturadas
 │   │   ├── projects.ts         # Estudos de caso (CRM odontológico, n8n, etc.)
-│   │   ├── services.ts         # 4 pilares: Sites, CRM, n8n e Cardápios
+│   │   ├── services.ts         # Sites, CRM, Atendente de WhatsApp 24h e Cardápios
 │   │   └── skills.ts           # Matriz de conhecimentos e proficiência técnica
 │   ├── hooks/
 │   │   └── useWhatsApp.ts      # Hook gerador de link com mensagem personalizada
 │   ├── pages/                  # Todas as 13 páginas solicitadas
 │   ├── utils/
 │   │   └── constants.ts        # Telefone (5511978866744), URLs e dados globais
-│   ├── App.tsx                 # Rotas com lazy loading e code splitting
+│   ├── App.tsx                 # Rotas e layout das páginas
 │   ├── index.css               # Diretivas do Tailwind e tokens de cores
 │   └── main.tsx                # Ponto de entrada React
 ├── vercel.json                 # Regras de rewrite SPA para deploy imediato

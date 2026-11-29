@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MessageCircle, Mail, Heart } from 'lucide-react';
 import { Logo } from '../ui/Logo';
+import { trackWhatsAppClick } from '../../hooks/useWhatsApp';
 import { WHATSAPP_URL, CONTACT_EMAIL, SOCIAL_LINKS, SITE_NAME } from '../../utils/constants';
 
 const footerLinks = {
@@ -8,7 +9,6 @@ const footerLinks = {
     { label: 'Criação de Sites', href: '/criacao-de-sites' },
     { label: 'Sistemas CRM', href: '/desenvolvimento-crm' },
     { label: 'Atendente WhatsApp 24h', href: '/automacao-n8n' },
-    { label: 'Automação com n8n', href: '/automacao-n8n' },
     { label: 'Cardápios Digitais', href: '/cardapios-digitais' },
   ],
   site: [
@@ -124,6 +124,7 @@ export function Footer() {
             <div className="space-y-3">
               <a
                 href={WHATSAPP_URL}
+                onClick={() => trackWhatsAppClick('rodape')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm text-slate-400 hover:text-green-400 transition-colors"

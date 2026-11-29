@@ -49,14 +49,14 @@ export default function PoliticaPrivacidade() {
               </p>
               <ul className="list-disc pl-5 space-y-1 text-slate-400">
                 <li><strong>Formulário de Contato e WhatsApp:</strong> Nome, empresa (opcional), telefone/WhatsApp, e-mail e informações pertinentes ao briefing do projeto fornecidas espontaneamente pelo usuário.</li>
-                <li><strong>Dados de Navegação Anônimos:</strong> Informações técnicas básicas de acesso (como tipo de navegador e resolução de tela) para garantir o funcionamento correto e a responsividade da aplicação. Não comercializamos dados de navegação.</li>
+                <li><strong>Métricas de navegação:</strong> Usamos o Vercel Web Analytics para medir visitas e interações com links de WhatsApp. Os eventos de clique incluem apenas a origem do clique, sem os dados preenchidos no formulário.</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-lg font-bold text-white mb-2">3. Finalidade do Tratamento</h2>
               <p>
-                Os dados fornecidos são utilizados unicamente para:
+                Os dados de contato fornecidos são utilizados para:
               </p>
               <ul className="list-disc pl-5 space-y-1 text-slate-400 mt-2">
                 <li>Responder a dúvidas, pedidos de orçamento e contatos comerciais;</li>

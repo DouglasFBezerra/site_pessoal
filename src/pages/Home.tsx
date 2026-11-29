@@ -270,7 +270,7 @@ export default function Home() {
                   />
                 </div>
                 <figcaption className="mt-2 text-xs text-slate-400 max-w-xs">
-                  Atendente de WhatsApp de uma clínica, feito com n8n, alimentando o CRM.
+                  Protótipo de atendente de WhatsApp para clínicas, com integração ao CRM via n8n.
                 </figcaption>
               </motion.figure>
             </div>
@@ -609,7 +609,7 @@ export default function Home() {
             </Link>
           </div>
           <p className="text-slate-600 text-sm mt-6">
-            Resposta em até 24 horas úteis • WhatsApp: (11) 97886-6744
+            Retorno comercial da Douglas Soluções Digitais em até 24 horas úteis • WhatsApp: (11) 97886-6744
           </p>
         </div>
       </section>
